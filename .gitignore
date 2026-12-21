@@ -1,0 +1,17 @@
+# build output
+bin/
+obj/
+
+# editor files
+.vs/
+.idea/
+*.user
+
+# local data and secrets
+*.db
+*.db3
+.env
+
+# operating system files
+.DS_Store
+Thumbs.db

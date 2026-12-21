@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RussianFlashcards.ViewModels"
+             x:Class="RussianFlashcards.Views.HomePage"
+             x:DataType="vm:HomeViewModel"
+             Title="Decks">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12" VerticalOptions="Center">
+            <Label Text="{Binding Greeting}" Style="{StaticResource RussianWord}" />
+            <Label Text="Russian Flashcards" Style="{StaticResource PageTitle}" />
+            <Label Text="{Binding EmptyMessage}" Style="{StaticResource SecondaryText}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
