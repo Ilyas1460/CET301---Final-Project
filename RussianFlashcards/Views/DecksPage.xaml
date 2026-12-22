@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RussianFlashcards.ViewModels"
+             xmlns:models="clr-namespace:RussianFlashcards.Models"
+             x:Class="RussianFlashcards.Views.DecksPage"
+             x:DataType="vm:DecksViewModel"
+             Title="Decks">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Label Text="Привет!" Style="{StaticResource RussianWord}" />
+            <Label Text="Choose a deck" Style="{StaticResource SecondaryText}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="Loading..." IsVisible="{Binding IsBusy}" Style="{StaticResource SecondaryText}" />
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorText}" />
+            <Button Text="Try again" Command="{Binding LoadCommand}" IsVisible="{Binding HasError}" />
+            <Label Text="No decks yet. Add your first one." IsVisible="{Binding IsEmpty}" Style="{StaticResource SecondaryText}" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1"
+                        ItemsSource="{Binding Decks}"
+                        SelectionMode="Single"
+                        SelectedItem="{Binding SelectedDeck}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Deck">
+                    <Border Padding="16" Margin="0,4">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{Binding Name}" Style="{StaticResource ItemTitle}" />
+                            <Label Text="{Binding CardCountText}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Text="Add deck" Command="{Binding AddDeckCommand}" />
+
+    </Grid>
+
+</ContentPage>

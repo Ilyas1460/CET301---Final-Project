@@ -4,11 +4,16 @@ A .NET MAUI mobile app for learning Russian vocabulary, built as the individual 
 
 ## Status
 
-Project setup only: the app opens on a placeholder home screen.
+Decks and cards work and are saved on the device. Study and quiz modes are not built yet.
+
+- Starter decks: alphabet, greetings, numbers and food
+- Add, edit and delete your own decks and cards
+- Search the cards in a deck (е also finds ё)
+- Input is checked: required fields, Cyrillic letters in the Russian word, no duplicates
 
 ## Planned work
 
-1. Decks and cards, stored in SQLite
+1. ~~Decks and cards, stored in SQLite~~ (done)
 2. Study mode with spaced repetition
 3. Quiz mode and progress summary
 

@@ -8,7 +8,7 @@
 
     <ShellContent
         Title="Decks"
-        ContentTemplate="{DataTemplate views:HomePage}"
-        Route="HomePage" />
+        ContentTemplate="{DataTemplate views:DecksPage}"
+        Route="DecksPage" />
 
 </Shell>

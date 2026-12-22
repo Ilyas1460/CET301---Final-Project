@@ -1,9 +1,7 @@
 # AI usage
 
-**Tool used:** Claude (Anthropic), Claude Sonnet 5.5.
+**Tool:** Claude (Anthropic), Claude Sonnet 5.5.
 
-## Project setup (21 December 2026)
+**Used for:** reading the course material, planning, writing the project files and the code for decks, cards and SQLite storage, and testing the database code.
 
-**What AI did:** read the course material, proposed the split into an init commit and three feature commits, and generated the initial project files. The platform and resource files are the stock .NET MAUI template, taken from my Homework 3 project.
-
-**What I did myself:** _to be filled in before submitting_
+**What I did myself:** chose the app and the three-step, ran the builds, and handled Git and GitHub.
