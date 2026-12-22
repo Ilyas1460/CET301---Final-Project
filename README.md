@@ -1,29 +1,22 @@
 # Russian Flashcards
 
-A .NET MAUI mobile app for learning Russian vocabulary, built as the individual project for CET 301 (Boğaziçi University, Fall 2026).
+A .NET MAUI mobile app for learning Russian words, with English and Turkish meanings. Built as the individual project for CET 301 (Boğaziçi University, Fall 2026).
 
-## Status
+## Features
 
-Decks and cards work and are saved on the device. Study and quiz modes are not built yet.
-
-- Starter decks: alphabet, greetings, numbers and food
-- Add, edit and delete your own decks and cards
-- Search the cards in a deck (е also finds ё)
-- Input is checked: required fields, Cyrillic letters in the Russian word, no duplicates
-
-## Planned work
-
-1. ~~Decks and cards, stored in SQLite~~ (done)
-2. Study mode with spaced repetition
-3. Quiz mode and progress summary
+- **Flashcards:** a card shows a Russian word; tap it and it turns to show the English and Turkish meaning; tap again to turn it back. Mark each word "I learnt it" or "Still learning". Pick one category or all of them.
+- **Words:** all words, grouped into five categories (Greetings, Numbers, Food, Animals, Colours). Add your own words and delete ones you don't want.
+- **Progress:** how many words are learnt in each category, and a button to reset.
+- 55 starter words. Everything is saved on the device in SQLite.
+- Works in light and dark mode.
 
 ## Project structure
 
 ```
 RussianFlashcards/
-  Models/       decks and cards
-  Data/         repository and SQLite access
-  Services/     app logic, such as review scheduling
+  Models/       Card and the list of categories
+  Data/         repository interface, SQLite version, starter words
+  Services/     input checks, alert dialogs
   ViewModels/   screen state and commands (CommunityToolkit.Mvvm)
   Views/        XAML pages
   Resources/    fonts, icons, colours and styles

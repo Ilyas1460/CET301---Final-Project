@@ -2,11 +2,11 @@ using RussianFlashcards.ViewModels;
 
 namespace RussianFlashcards.Views;
 
-public partial class CardsPage : ContentPage
+public partial class ProgressPage : ContentPage
 {
-    private readonly CardsViewModel _viewModel;
+    private readonly ProgressViewModel _viewModel;
 
-    public CardsPage(CardsViewModel viewModel)
+    public ProgressPage(ProgressViewModel viewModel)
     {
         InitializeComponent();
         BindingContext = _viewModel = viewModel;

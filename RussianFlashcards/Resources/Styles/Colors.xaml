@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <ResourceDictionary 
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
@@ -26,6 +26,30 @@
     <Color x:Key="Gray600">#404040</Color>
     <Color x:Key="Gray900">#212121</Color>
     <Color x:Key="Gray950">#141414</Color>
+
+    <Color x:Key="PageLight">#F3F5FF</Color>
+    <Color x:Key="PageDark">#0E1220</Color>
+    <Color x:Key="SurfaceLight">#FFFFFF</Color>
+    <Color x:Key="SurfaceDark">#1A2036</Color>
+    <Color x:Key="InputLight">#FFFFFF</Color>
+    <Color x:Key="InputDark">#232B45</Color>
+    <Color x:Key="InputStrokeLight">#C7CCE8</Color>
+    <Color x:Key="InputStrokeDark">#3A4468</Color>
+
+    <Color x:Key="Indigo">#3F51D9</Color>
+    <Color x:Key="Violet">#7C3AED</Color>
+    <Color x:Key="Lavender">#A5B4FC</Color>
+    <Color x:Key="Teal">#0F766E</Color>
+    <Color x:Key="Blue">#1D4ED8</Color>
+    <Color x:Key="Green">#15803D</Color>
+    <Color x:Key="GreenLight">#4ADE80</Color>
+    <Color x:Key="Amber">#FBBF24</Color>
+    <Color x:Key="AmberDeep">#F59E0B</Color>
+    <Color x:Key="AmberText">#2A1B00</Color>
+    <Color x:Key="Crimson">#B3261E</Color>
+    <Color x:Key="CrimsonBright">#D62828</Color>
+    <Color x:Key="CrimsonSoft">#F2B8B5</Color>
+    <Color x:Key="CardSoftText">#E0E7FF</Color>
 
     <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
     <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>

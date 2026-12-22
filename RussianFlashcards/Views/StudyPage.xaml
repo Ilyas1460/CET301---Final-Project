@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RussianFlashcards.ViewModels"
+             xmlns:models="clr-namespace:RussianFlashcards.Models"
+             x:Class="RussianFlashcards.Views.StudyPage"
+             x:DataType="vm:StudyViewModel"
+             Title="Flashcards">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="6">
+            <Label Text="Category" Style="{StaticResource FieldLabel}" />
+            <Border Style="{StaticResource InputBox}">
+                <Picker ItemsSource="{Binding Filters}"
+                        SelectedItem="{Binding SelectedFilter}"
+                        SemanticProperties.Description="Category" />
+            </Border>
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="Loading..." IsVisible="{Binding IsBusy}" Style="{StaticResource SecondaryText}" />
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorText}" />
+            <Button Text="Try again" Command="{Binding LoadCommand}" IsVisible="{Binding HasError}" />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout Grid.Row="1" VerticalOptions="Center" Spacing="8" IsVisible="{Binding HasCard}">
+            <Label Text="{Binding RemainingText}" Style="{StaticResource SecondaryText}" />
+
+            <Grid x:Name="CardView"
+                  SemanticProperties.Description="Flashcard"
+                  SemanticProperties.Hint="Double tap to turn the card">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCardTapped" />
+                </Grid.GestureRecognizers>
+
+                <Border Style="{StaticResource FrontCard}" IsVisible="{Binding IsFront}">
+                    <Border.Shadow>
+                        <Shadow Brush="{StaticResource BlackBrush}" Opacity="0.35" Radius="24" Offset="0,10" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="14" VerticalOptions="Center">
+                        <Label Text="{Binding CurrentCard.Russian}" Style="{StaticResource RussianWord}" />
+                        <Label Text="{Binding CurrentCard.Transliteration}" Style="{StaticResource CardHint}" />
+                        <Label Text="Tap the card to turn it" Style="{StaticResource LanguageTag}" Margin="0,24,0,0" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource BackCard}" IsVisible="{Binding IsFlipped}">
+                    <Border.Shadow>
+                        <Shadow Brush="{StaticResource BlackBrush}" Opacity="0.35" Radius="24" Offset="0,10" />
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="6" VerticalOptions="Center">
+                        <Label Text="English" Style="{StaticResource LanguageTag}" />
+                        <Label Text="{Binding CurrentCard.English}" Style="{StaticResource CardAnswer}" />
+                        <Label Text="Türkçe" Style="{StaticResource LanguageTag}" Margin="0,24,0,0" />
+                        <Label Text="{Binding CurrentCard.Turkish}" Style="{StaticResource CardAnswer}" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+
+        <Label Grid.Row="1" Text="{Binding EmptyMessage}" IsVisible="{Binding IsEmpty}"
+               VerticalOptions="Center" Style="{StaticResource SecondaryText}" />
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="12" IsVisible="{Binding HasCard}">
+            <Button Text="Still learning" Command="{Binding StillLearningCommand}" Style="{StaticResource WarnButton}" />
+            <Button Grid.Column="1" Text="I learnt it" Command="{Binding LearntCommand}" Style="{StaticResource GoodButton}" />
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

@@ -6,9 +6,22 @@
     xmlns:views="clr-namespace:RussianFlashcards.Views"
     Title="Russian Flashcards">
 
-    <ShellContent
-        Title="Decks"
-        ContentTemplate="{DataTemplate views:DecksPage}"
-        Route="DecksPage" />
+    <TabBar>
+        <ShellContent
+            Title="Flashcards"
+            Icon="tab_cards.png"
+            ContentTemplate="{DataTemplate views:StudyPage}"
+            Route="StudyPage" />
+        <ShellContent
+            Title="Words"
+            Icon="tab_words.png"
+            ContentTemplate="{DataTemplate views:WordsPage}"
+            Route="WordsPage" />
+        <ShellContent
+            Title="Progress"
+            Icon="tab_progress.png"
+            ContentTemplate="{DataTemplate views:ProgressPage}"
+            Route="ProgressPage" />
+    </TabBar>
 
 </Shell>

@@ -19,19 +19,19 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
-        builder.Services.AddSingleton<IDeckRepository>(_ =>
-            new SqliteDeckRepository(Path.Combine(FileSystem.AppDataDirectory, "flashcards.db3")));
+        builder.Services.AddSingleton<ICardRepository>(_ =>
+            new SqliteCardRepository(Path.Combine(FileSystem.AppDataDirectory, "russian.db3")));
         builder.Services.AddSingleton<IAlertService, AlertService>();
 
-        builder.Services.AddTransient<DecksViewModel>();
-        builder.Services.AddTransient<CardsViewModel>();
-        builder.Services.AddTransient<DeckEditViewModel>();
-        builder.Services.AddTransient<CardEditViewModel>();
+        builder.Services.AddTransient<StudyViewModel>();
+        builder.Services.AddTransient<WordsViewModel>();
+        builder.Services.AddTransient<AddWordViewModel>();
+        builder.Services.AddTransient<ProgressViewModel>();
 
-        builder.Services.AddTransient<DecksPage>();
-        builder.Services.AddTransient<CardsPage>();
-        builder.Services.AddTransient<DeckEditPage>();
-        builder.Services.AddTransient<CardEditPage>();
+        builder.Services.AddTransient<StudyPage>();
+        builder.Services.AddTransient<WordsPage>();
+        builder.Services.AddTransient<AddWordPage>();
+        builder.Services.AddTransient<ProgressPage>();
 
 #if DEBUG
         builder.Logging.AddDebug();

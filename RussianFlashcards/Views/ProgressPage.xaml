@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RussianFlashcards.ViewModels"
+             xmlns:models="clr-namespace:RussianFlashcards.Models"
+             x:Class="RussianFlashcards.Views.ProgressPage"
+             x:DataType="vm:ProgressViewModel"
+             Title="Progress">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="16">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="Loading..." IsVisible="{Binding IsBusy}" Style="{StaticResource SecondaryText}" />
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorText}" />
+            <Button Text="Try again" Command="{Binding LoadCommand}" IsVisible="{Binding HasError}" />
+            <Label Text="No words yet. Add some on the Words tab." IsVisible="{Binding IsEmpty}" Style="{StaticResource SecondaryText}" />
+
+            <Border Style="{StaticResource HeroCard}">
+                <Border.Shadow>
+                    <Shadow Brush="{StaticResource BlackBrush}" Opacity="0.3" Radius="18" Offset="0,8" />
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="Your progress" Style="{StaticResource LanguageTag}" HorizontalTextAlignment="Start" />
+                    <Label Text="{Binding OverallText}" Style="{StaticResource HeroText}" />
+                    <ProgressBar Progress="{Binding OverallFraction}" Style="{StaticResource HeroProgress}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="8" BindableLayout.ItemsSource="{Binding Items}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:CategoryProgress">
+                        <Border Style="{StaticResource ListCard}">
+                            <Border.Shadow>
+                        <Shadow Brush="{StaticResource BlackBrush}" Opacity="0.12" Radius="10" Offset="0,4" />
+                    </Border.Shadow>
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="{Binding Name}" Style="{StaticResource ItemTitle}" />
+                                <ProgressBar Progress="{Binding Fraction}" />
+                                <Label Text="{Binding Text}" Style="{StaticResource ItemHint}" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button Text="Reset progress" Command="{Binding ResetCommand}" Style="{StaticResource DangerButton}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

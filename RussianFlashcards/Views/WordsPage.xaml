@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RussianFlashcards.ViewModels"
+             xmlns:models="clr-namespace:RussianFlashcards.Models"
+             x:Class="RussianFlashcards.Views.WordsPage"
+             x:DataType="vm:WordsViewModel"
+             Title="Words">
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+            <Label Text="Loading..." IsVisible="{Binding IsBusy}" Style="{StaticResource SecondaryText}" />
+            <Label Text="{Binding ErrorMessage}" IsVisible="{Binding HasError}" Style="{StaticResource ErrorText}" />
+            <Button Text="Try again" Command="{Binding LoadCommand}" IsVisible="{Binding HasError}" />
+            <Label Text="No words yet. Add your first one." IsVisible="{Binding IsEmpty}" Style="{StaticResource SecondaryText}" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Groups}" IsGrouped="True" SelectionMode="None">
+            <CollectionView.GroupHeaderTemplate>
+                <DataTemplate x:DataType="vm:CardGroup">
+                    <Border Style="{StaticResource Pill}">
+                        <Label Text="{Binding Title}" Style="{StaticResource OnColorText}" />
+                    </Border>
+                </DataTemplate>
+            </CollectionView.GroupHeaderTemplate>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Card">
+                    <Border Style="{StaticResource ListCard}">
+                        <Border.Shadow>
+                        <Shadow Brush="{StaticResource BlackBrush}" Opacity="0.12" Radius="10" Offset="0,4" />
+                    </Border.Shadow>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding Russian}" Style="{StaticResource ItemTitle}" />
+                                <Label Text="{Binding English}" />
+                                <Label Text="{Binding Turkish}" />
+                                <Label Text="{Binding Transliteration}" Style="{StaticResource ItemHint}" />
+                                <Border Style="{StaticResource Badge}" IsVisible="{Binding IsLearned}" Margin="0,6,0,0">
+                                    <Label Text="Learnt" Style="{StaticResource OnColorText}" FontSize="12" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1"
+                                    Text="Delete"
+                                    Style="{StaticResource DangerButton}"
+                                    FontSize="14"
+                                    MinimumHeightRequest="40"
+                                    Padding="14,6"
+                                    VerticalOptions="Center"
+                                    SemanticProperties.Description="Delete this word"
+                                    Clicked="OnDeleteClicked" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Grid.Row="2" Text="Add word" Command="{Binding AddWordCommand}" />
+
+    </Grid>
+
+</ContentPage>
